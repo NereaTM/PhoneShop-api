@@ -1,0 +1,58 @@
+openapi: 3.0.3
+
+info:
+  title: Tienda de teléfonos
+  description: Api para la gestión de una tienda de teléfonos
+  version: 1.0.0
+
+security:
+  - ApiKeyAuth: [ ]
+
+servers:
+  - url: 'http://localhost:8080'
+    description: Entorno local
+
+tags:
+  - name: Phone
+  - name: Order
+  - name: Brand
+  - name: Settings
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: Clave de acceso a la API
+
+paths:
+  /phones:
+    $ref: './paths/phones.yml'
+
+  /phones/{id}:
+    $ref: './paths/phones-by-id.yml'
+
+  /phones/{id}/similar:
+    $ref: './paths/phones-similar.yml'
+
+  /phones/{id}/price:
+    $ref: './paths/phones-price.yml'
+
+  /orders:
+    $ref: './paths/orders.yml'
+
+  /orders/{id}:
+    $ref: './paths/orders-by-id.yml'
+
+  /orders/{id}/payment:
+    $ref: './paths/orders-payment.yml'
+
+  /orders/{id}/cancel:
+    $ref: './paths/orders-cancelled.yml'
+
+  /brands:
+    $ref: './paths/brands.yml'
+
+  /settings/order-expiration:
+    $ref: './paths/settings-order-expiration.yml'

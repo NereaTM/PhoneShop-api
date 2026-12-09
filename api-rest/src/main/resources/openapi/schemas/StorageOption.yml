@@ -1,0 +1,17 @@
+type: object
+description: Opción de almacenamiento de un teléfono
+
+required:
+  - capacity
+  - price
+
+properties:
+  capacity:
+    type: string
+    description: Capacidad de almacenamiento
+    example: 128 GB
+
+  price:
+    type: number
+    description: Precio del teléfono
+    example: 219

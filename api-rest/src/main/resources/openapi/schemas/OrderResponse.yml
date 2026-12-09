@@ -1,0 +1,60 @@
+type: object
+description: Pedido creado, con sus líneas, IVA y totales en céntimos
+
+required:
+  - orderId
+  - status
+  - createdAt
+  - items
+  - subtotal
+  - taxRate
+  - taxAmount
+  - total
+
+properties:
+  orderId:
+    type: string
+    format: uuid
+    description: Identificador del pedido
+    example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+
+  status:
+    type: string
+    enum:
+      - pending_payment
+      - paid
+      - cancelled
+    description: Estado del pedido
+    example: pending_payment
+
+  createdAt:
+    type: string
+    format: date-time
+    description: Fecha y hora de creación del pedido
+    example: '2026-11-24T09:45:00+01:00'
+
+  items:
+    type: array
+    description: Teléfonos del pedido
+    items:
+      $ref: './OrderPhoneResponse.yml'
+
+  subtotal:
+    type: integer
+    description: Suma de las líneas sin IVA, en céntimos
+    example: 50000
+
+  taxRate:
+    type: integer
+    description: Porcentaje de IVA aplicado
+    example: 21
+
+  taxAmount:
+    type: integer
+    description: Importe del IVA en céntimos
+    example: 10500
+
+  total:
+    type: integer
+    description: Total con IVA en céntimos
+    example: 60500

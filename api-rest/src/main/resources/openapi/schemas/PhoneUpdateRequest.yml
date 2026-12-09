@@ -1,0 +1,55 @@
+type: object
+description: Datos para editar un teléfono (el id va en la URL)
+
+required:
+  - brand
+  - name
+  - description
+  - basePrice
+  - rating
+  - specs
+  - colorOptions
+  - storageOptions
+
+properties:
+  brand:
+    type: string
+    example: Samsung
+
+  name:
+    type: string
+    example: Galaxy A25 5G
+
+  description:
+    type: string
+    example: El Samsung Galaxy A25 5G es un smartphone de gama media
+
+  basePrice:
+    type: number
+    description: Precio de la opción de almacenamiento
+    example: 239
+
+  rating:
+    type: number
+    description: Valoración de 0 a 5
+    example: 4.3
+
+  imageUrl:
+    type: string
+    description: Imagen del teléfono
+    example: "https://tienda-moviles.example.com/images/SMG-A25-negro.webp"
+
+  specs:
+    $ref: './Specs.yml'
+
+  colorOptions:
+    type: array
+    minItems: 1
+    items:
+      $ref: './ColorOption.yml'
+
+  storageOptions:
+    type: array
+    minItems: 1
+    items:
+      $ref: './StorageOption.yml'

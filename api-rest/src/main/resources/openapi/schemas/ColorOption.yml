@@ -1,0 +1,22 @@
+type: object
+description: Opción de color de un teléfono
+
+required:
+  - name
+  - hexCode
+  - imageUrl
+
+properties:
+  name:
+    type: string
+    example: Negro
+
+  hexCode:
+    type: string
+    description: Color del teléfono
+    example: "#000000"
+
+  imageUrl:
+    type: string
+    description: Imagen del teléfono en este color
+    example: "https://tienda-moviles.example.com/images/SMG-A25-negro.webp"
