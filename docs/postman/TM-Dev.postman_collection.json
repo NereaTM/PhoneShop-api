@@ -1,0 +1,4274 @@
+{
+  "info": {
+    "_postman_id": "5f67312e-0a93-465d-b216-0d3e4be880ab",
+    "name": "TM-Dev",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59003077",
+    "_collection_link": "https://go.postman.co/collection/59003077-5f67312e-0a93-465d-b216-0d3e4be880ab?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "CRON",
+      "item": [
+        {
+          "name": "GET getOrderExpirationSettings",
+          "item": [
+            {
+              "name": "Cron 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 201) {",
+                      "    const orderId = pm.response.json().orderId;",
+                      "    pm.collectionVariables.set(\"orderId\", orderId);",
+                      "    console.log(\"orderId guardado:\", orderId);",
+                      "}",
+                      "",
+                      "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });    ",
+                      "",
+                      "pm.test(\"Response has valid structure\", () => {",
+                      "    const jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property(\"expirationMinutes\");",
+                      "    pm.expect(jsonData).to.have.property(\"checkIntervalSeconds\");",
+                      "});",
+                      "",
+                      "pm.test(\"Response time is acceptable\", () => {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/settings/order-expiration",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "settings",
+                    "order-expiration"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "PUT updateOrderExpirationSettings",
+          "item": [
+            {
+              "name": "Cron 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 200) {",
+                      "    const jsonData = pm.response.json();",
+                      "    if (jsonData.orderId) {",
+                      "        pm.collectionVariables.set(\"orderId\", jsonData.orderId);",
+                      "    }",
+                      "}",
+                      "",
+                      "pm.test(\"Status code is 200\", function () { pm.response.to.have.status(200); });    ",
+                      "",
+                      "pm.test(\"Response has valid structure\", () => {",
+                      "    const jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property(\"expirationMinutes\");",
+                      "    pm.expect(jsonData).to.have.property(\"checkIntervalSeconds\");",
+                      "});",
+                      "",
+                      "pm.test(\"Response time is acceptable\", () => {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"expirationMinutes\": 1,\r\n  \"checkIntervalSeconds\": 30\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/settings/order-expiration",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "settings",
+                    "order-expiration"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cron 400 - frecuencia negativa",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 200) {",
+                      "    const jsonData = pm.response.json();",
+                      "    if (jsonData.orderId) {",
+                      "        pm.collectionVariables.set(\"orderId\", jsonData.orderId);",
+                      "    }",
+                      "}",
+                      "",
+                      "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });    ",
+                      "",
+                      "pm.test(\"Response has valid structure\", () => {",
+                      "    const jsonData = pm.response.json();",
+                      "    if (pm.response.code === 200) {",
+                      "        pm.expect(jsonData).to.have.property(\"expirationMinutes\");",
+                      "        pm.expect(jsonData).to.have.property(\"checkIntervalSeconds\");",
+                      "    } else {",
+                      "        pm.expect(jsonData).to.have.property(\"code\");",
+                      "        pm.expect(jsonData).to.have.property(\"message\");",
+                      "    }",
+                      "});",
+                      "",
+                      "pm.test(\"Response time is acceptable\", () => {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"expirationMinutes\": 1,\r\n  \"checkIntervalSeconds\": 0\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/settings/order-expiration",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "settings",
+                    "order-expiration"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cron 400 - caducidad 0",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 200) {",
+                      "    const jsonData = pm.response.json();",
+                      "    if (jsonData.orderId) {",
+                      "        pm.collectionVariables.set(\"orderId\", jsonData.orderId);",
+                      "    }",
+                      "}",
+                      "",
+                      "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });    ",
+                      "",
+                      "pm.test(\"Response has valid structure\", () => {",
+                      "    const jsonData = pm.response.json();",
+                      "    if (pm.response.code === 200) {",
+                      "        pm.expect(jsonData).to.have.property(\"expirationMinutes\");",
+                      "        pm.expect(jsonData).to.have.property(\"checkIntervalSeconds\");",
+                      "    } else {",
+                      "        pm.expect(jsonData).to.have.property(\"code\");",
+                      "        pm.expect(jsonData).to.have.property(\"message\");",
+                      "    }",
+                      "});",
+                      "",
+                      "pm.test(\"Response time is acceptable\", () => {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"expirationMinutes\": 0,\r\n  \"checkIntervalSeconds\": 30\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/settings/order-expiration",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "settings",
+                    "order-expiration"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cron 400 - falta un campo",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 200) {",
+                      "    const jsonData = pm.response.json();",
+                      "    if (jsonData.orderId) {",
+                      "        pm.collectionVariables.set(\"orderId\", jsonData.orderId);",
+                      "    }",
+                      "}",
+                      "",
+                      "pm.test(\"Status code is 400\", function () { pm.response.to.have.status(400); });    ",
+                      "",
+                      "pm.test(\"Response has valid structure\", () => {",
+                      "    const jsonData = pm.response.json();",
+                      "    if (pm.response.code === 200) {",
+                      "        pm.expect(jsonData).to.have.property(\"expirationMinutes\");",
+                      "        pm.expect(jsonData).to.have.property(\"checkIntervalSeconds\");",
+                      "    } else {",
+                      "        pm.expect(jsonData).to.have.property(\"code\");",
+                      "        pm.expect(jsonData).to.have.property(\"message\");",
+                      "    }",
+                      "});",
+                      "",
+                      "pm.test(\"Response time is acceptable\", () => {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"expirationMinutes\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/settings/order-expiration",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "settings",
+                    "order-expiration"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CARRITO",
+      "item": [
+        {
+          "name": "POST createOrder",
+          "item": [
+            {
+              "name": "Cart 201",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 201) {",
+                      "    const orderId = pm.response.json().orderId;",
+                      "    pm.collectionVariables.set(\"orderId\", orderId);",
+                      "    console.log(\"orderId guardado:\", orderId);",
+                      "}",
+                      "",
+                      "pm.test(\"Status code is 201\", function () { pm.response.to.have.status(201); });    ",
+                      "",
+                      "pm.test(\"Response has valid structure\", () => {",
+                      "    const jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property(\"orderId\");",
+                      "    pm.expect(jsonData).to.have.property(\"status\");",
+                      "    pm.expect(jsonData).to.have.property(\"items\");",
+                      "    pm.expect(jsonData.items).to.be.an(\"array\");",
+                      "    pm.expect(jsonData).to.have.property(\"total\");",
+                      "});",
+                      "",
+                      "pm.test(\"Response time is acceptable\", () => {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\r\n  { \r\n    \"id\": \"SMG-S24U\", \r\n    \"colorOption\": \"Titanium Black\",\r\n    \"storageOption\": \"512 GB\",\r\n    \"quantity\": 2\r\n  },\r\n  { \r\n    \"id\": \"SMG-A35\",\r\n    \"colorOption\": \"Black\",\r\n    \"storageOption\": \"256 GB\",\r\n    \"quantity\": 1\r\n  }\r\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 400 - cantidad 0",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 400\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(400);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(400);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\r\n  { \r\n    \"id\": \"SMG-S24U\", \r\n    \"colorOption\": \"Titanium Black\",\r\n    \"storageOption\": \"512 GB\",\r\n    \"quantity\": 0\r\n  },\r\n  { \r\n    \"id\": \"SMG-A35\",\r\n    \"colorOption\": \"Black\",\r\n    \"storageOption\": \"256 GB\",\r\n    \"quantity\": 1\r\n  }\r\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 404 - id tlf no existe",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 404\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(404);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(404);",
+                      "    pm.expect(jsonResponse.message).to.include(\"SMG-S\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\r\n  { \r\n    \"id\": \"SMG-S\", \r\n    \"colorOption\": \"Titanium Black\",\r\n    \"storageOption\": \"512 GB\",\r\n    \"quantity\": 2\r\n  },\r\n  { \r\n    \"id\": \"SMG-A35\",\r\n    \"colorOption\": \"Black\",\r\n    \"storageOption\": \"256 GB\",\r\n    \"quantity\": 1\r\n  }\r\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 404 - Color no existe",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 404\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(404);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(404);",
+                      "    pm.expect(jsonResponse.message).to.include(\"Titanium Back\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\r\n  { \r\n    \"id\": \"SMG-S24U\", \r\n    \"colorOption\": \"Titanium Back\",\r\n    \"storageOption\": \"512 GB\",\r\n    \"quantity\": 2\r\n  },\r\n  { \r\n    \"id\": \"SMG-A35\",\r\n    \"colorOption\": \"Black\",\r\n    \"storageOption\": \"256 GB\",\r\n    \"quantity\": 1\r\n  }\r\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 404 - storage no existe",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 404\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(404);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(404);",
+                      "    pm.expect(jsonResponse.message).to.include(\"512GB\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\r\n  { \r\n    \"id\": \"SMG-S24U\", \r\n    \"colorOption\": \"Titanium Black\",\r\n    \"storageOption\": \"512GB\",\r\n    \"quantity\": 2\r\n  },\r\n  { \r\n    \"id\": \"SMG-A35\",\r\n    \"colorOption\": \"Black\",\r\n    \"storageOption\": \"256 GB\",\r\n    \"quantity\": 1\r\n  }\r\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "GET getOrderDetail",
+          "item": [
+            {
+              "name": "Cart 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 200\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(200);",
+                      "});",
+                      "",
+                      "pm.test(\"response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"orderId\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"status\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"createdAt\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"items\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"subtotal\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"total\");",
+                      "});",
+                      "",
+                      "pm.test(\"order data is valid\", () => {",
+                      "    pm.expect(jsonResponse.orderId).to.be.a(\"string\");",
+                      "    pm.expect(jsonResponse.items).to.be.an(\"array\");",
+                      "    pm.expect(jsonResponse.items.length).to.be.at.least(1);",
+                      "    pm.expect(jsonResponse.total).to.be.a(\"number\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders/{{orderId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "{{orderId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 404 - pedido no existe",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 404\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(404);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(404);",
+                      "    pm.expect(jsonResponse.message).to.be.a(\"string\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/orders/f47ac10b-58cc-4372-a567-0e02b2c3d479",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 400 - id no UUID",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 400\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(400);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(400);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/orders/NO-SOY-VALIDO",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "NO-SOY-VALIDO"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "POST payOrder",
+          "item": [
+            {
+              "name": "Cart - CrearPedido Pagar",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 201) {",
+                      "    const orderId = pm.response.json().orderId;",
+                      "    pm.collectionVariables.set(\"orderId\", orderId);",
+                      "    console.log(\"orderId guardado:\", orderId);",
+                      "}",
+                      "",
+                      "if (pm.response.code === 201) {",
+                      "    const orderId = pm.response.json().orderId;",
+                      "    pm.collectionVariables.set(\"orderId\", orderId);",
+                      "    console.log(\"orderId guardado:\", orderId);",
+                      "}",
+                      "",
+                      "pm.test(\"Status code is 201\", function () { pm.response.to.have.status(201); });    ",
+                      "",
+                      "pm.test(\"Response has valid structure\", () => {",
+                      "    const jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property(\"orderId\");",
+                      "    pm.expect(jsonData).to.have.property(\"status\");",
+                      "    pm.expect(jsonData).to.have.property(\"items\");",
+                      "    pm.expect(jsonData.items).to.be.an(\"array\");",
+                      "    pm.expect(jsonData).to.have.property(\"total\");",
+                      "});",
+                      "",
+                      "pm.test(\"Response time is acceptable\", () => {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\r\n  { \r\n    \"id\": \"SMG-S24U\", \r\n    \"colorOption\": \"Titanium Black\",\r\n    \"storageOption\": \"512 GB\",\r\n    \"quantity\": 2\r\n  },\r\n  { \r\n    \"id\": \"SMG-A35\",\r\n    \"colorOption\": \"Black\",\r\n    \"storageOption\": \"256 GB\",\r\n    \"quantity\": 1\r\n  }\r\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 201 || pm.response.code === 200) {",
+                      "    const orderId = pm.response.json().orderId;",
+                      "    pm.collectionVariables.set(\"orderId\", orderId);",
+                      "    console.log(\"orderId guardado:\", orderId);",
+                      "}",
+                      "",
+                      "pm.test(\"Status code is 200 or 201\", function () { ",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200, 201]); ",
+                      "});    ",
+                      "",
+                      "pm.test(\"Response has valid structure\", () => {",
+                      "    const jsonData = pm.response.json();",
+                      "    if (pm.response.code === 201 || pm.response.code === 200) {",
+                      "        pm.expect(jsonData).to.have.property(\"orderId\");",
+                      "        pm.expect(jsonData).to.have.property(\"status\");",
+                      "        pm.expect(jsonData).to.have.property(\"items\");",
+                      "        pm.expect(jsonData.items).to.be.an(\"array\");",
+                      "        pm.expect(jsonData).to.have.property(\"total\");",
+                      "    } else if (pm.response.code === 409) {",
+                      "        pm.expect(jsonData).to.have.property(\"code\");",
+                      "        pm.expect(jsonData).to.have.property(\"message\");",
+                      "        pm.expect(jsonData).to.have.property(\"timestamp\");",
+                      "    }",
+                      "});",
+                      "",
+                      "pm.test(\"Response time is acceptable\", () => {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders/{{orderId}}/payment",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "{{orderId}}",
+                    "payment"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 409 - (cuando no este recien creado)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 409\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(409);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(409);",
+                      "    pm.expect(jsonResponse.message).to.include(\"estado es paid\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders/{{orderId}}/payment",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "{{orderId}}",
+                    "payment"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 404 - pedido no existe",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 404\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(404);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(404);",
+                      "    pm.expect(jsonResponse.message).to.include(\"no encontrado\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders/f47ac10b-58cc-4372-a567-0e02b2c3d479/payment",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+                    "payment"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 400 - id no UUID",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 400\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(400);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(400);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders/NO-UUID/payment",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "NO-UUID",
+                    "payment"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "POST cancelOrder",
+          "item": [
+            {
+              "name": "Cart - CrearPedido Cancelar",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 201) {",
+                      "    const orderId = pm.response.json().orderId;",
+                      "    pm.collectionVariables.set(\"orderId\", orderId);",
+                      "    console.log(\"orderId guardado:\", orderId);",
+                      "}",
+                      "",
+                      "pm.test(\"Status code is 201\", function () { pm.response.to.have.status(201); });    ",
+                      "",
+                      "pm.test(\"Response has valid structure\", () => {",
+                      "    const jsonData = pm.response.json();",
+                      "    pm.expect(jsonData).to.have.property(\"orderId\");",
+                      "    pm.expect(jsonData).to.have.property(\"status\");",
+                      "    pm.expect(jsonData).to.have.property(\"items\");",
+                      "    pm.expect(jsonData.items).to.be.an(\"array\");",
+                      "    pm.expect(jsonData).to.have.property(\"total\");",
+                      "});",
+                      "",
+                      "pm.test(\"Response time is acceptable\", () => {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\r\n  { \r\n    \"id\": \"SMG-S24U\", \r\n    \"colorOption\": \"Titanium Black\",\r\n    \"storageOption\": \"512 GB\",\r\n    \"quantity\": 2\r\n  },\r\n  { \r\n    \"id\": \"SMG-A35\",\r\n    \"colorOption\": \"Black\",\r\n    \"storageOption\": \"256 GB\",\r\n    \"quantity\": 1\r\n  }\r\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 201 || pm.response.code === 200) {",
+                      "    const orderId = pm.response.json().orderId;",
+                      "    pm.collectionVariables.set(\"orderId\", orderId);",
+                      "    console.log(\"orderId guardado:\", orderId);",
+                      "}",
+                      "",
+                      "pm.test(\"Status code is 200 or 201\", function () { ",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200, 201]); ",
+                      "});    ",
+                      "",
+                      "pm.test(\"Response has valid structure\", () => {",
+                      "    const jsonData = pm.response.json();",
+                      "    if (pm.response.code === 201 || pm.response.code === 200) {",
+                      "        pm.expect(jsonData).to.have.property(\"orderId\");",
+                      "        pm.expect(jsonData).to.have.property(\"status\");",
+                      "        pm.expect(jsonData).to.have.property(\"items\");",
+                      "        pm.expect(jsonData.items).to.be.an(\"array\");",
+                      "        pm.expect(jsonData).to.have.property(\"total\");",
+                      "    } else if (pm.response.code === 409) {",
+                      "        pm.expect(jsonData).to.have.property(\"code\");",
+                      "        pm.expect(jsonData).to.have.property(\"message\");",
+                      "        pm.expect(jsonData).to.have.property(\"timestamp\");",
+                      "    }",
+                      "});",
+                      "",
+                      "pm.test(\"Response time is acceptable\", () => {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(500);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders/{{orderId}}/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "{{orderId}}",
+                    "cancel"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 409 - (cuando no este recien creado)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 409\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(409);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(409);",
+                      "    pm.expect(jsonResponse.message).to.include(\"estado es cancel\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders/{{orderId}}/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "{{orderId}}",
+                    "cancel"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 404 - pedido no existe",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 404\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(404);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(404);",
+                      "    pm.expect(jsonResponse.message).to.include(\"no encontrado\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders/f47ac10b-58cc-4372-a567-0e02b2c3d479/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+                    "cancel"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cart 400 - id no UUID",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 400\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(400);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(400);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders/NO-UUID/cancel",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "NO-UUID",
+                    "cancel"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "GET getOrderList",
+          "item": [
+            {
+              "name": "Cart 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 200\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(200);",
+                      "});",
+                      "",
+                      "pm.test(\"response is an array of orders\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"array\");",
+                      "});",
+                      "",
+                      "pm.test(\"each order has required properties\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"array\");",
+                      "    jsonResponse.forEach((order) => {",
+                      "        pm.expect(order).to.have.property(\"orderId\");",
+                      "        pm.expect(order).to.have.property(\"status\");",
+                      "        pm.expect(order).to.have.property(\"createdAt\");",
+                      "        pm.expect(order).to.have.property(\"total\");",
+                      "    });",
+                      "});",
+                      "",
+                      "pm.test(\"order data is valid\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"array\");",
+                      "    jsonResponse.forEach((order) => {",
+                      "        pm.expect(order.orderId).to.be.a(\"string\");",
+                      "        pm.expect(order.total).to.be.a(\"number\");",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BRAND",
+      "item": [
+        {
+          "name": "POST createBrand",
+          "item": [
+            {
+              "name": "Brand 201",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 201) {",
+                      "    // Removed phoneId logic as 'id' is not in the response",
+                      "    console.log(\"Response received:\", pm.response.json());",
+                      "}",
+                      "",
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 201\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(201);",
+                      "});",
+                      "",
+                      "pm.test(\"response is an object\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"object\");",
+                      "});",
+                      "",
+                      "pm.test(\"response has required properties\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"acronym\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"name\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"active\");",
+                      "});",
+                      "",
+                      "pm.test(\"response data is valid\", () => {",
+                      "    pm.expect(jsonResponse.acronym).to.be.a(\"string\");",
+                      "    pm.expect(jsonResponse.name).to.be.a(\"string\");",
+                      "    pm.expect(jsonResponse.active).to.be.a(\"boolean\");",
+                      "});"
+                    ]
+                  }
+                },
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const letras = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\";",
+                      "let acronym = \"\";",
+                      "for (let i = 0; i < 3; i++) {",
+                      "    acronym += letras.charAt(Math.floor(Math.random() * letras.length));",
+                      "}",
+                      "",
+                      "const name = \"Marca \" + Date.now();",
+                      "",
+                      "pm.variables.set(\"brandAcronym\", acronym);",
+                      "pm.variables.set(\"brandName\", name);",
+                      "",
+                      "pm.collectionVariables.set(\"brandAcronym\", acronym);",
+                      "pm.collectionVariables.set(\"brandName\", name);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"acronym\": \"{{brandAcronym}}\",\r\n    \"name\": \"{{brandName}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/brands",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "brands"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Brand 400 - nombre en blanco",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 400\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(400);",
+                      "});",
+                      "",
+                      "pm.test(\"response is an object\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"object\");",
+                      "});",
+                      "",
+                      "pm.test(\"response has error details\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\", 400);",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error message indicates validation failure\", () => {",
+                      "    pm.expect(jsonResponse.message).to.contain(\"name\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \r\n    \"acronym\": \"SMG\", \r\n    \"name\": \"\" \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/brands",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "brands"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Brand 409 - acronimo duplicado",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 201) {",
+                      "    console.log(\"Response received:\", pm.response.json());",
+                      "}",
+                      "",
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 409\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(409);",
+                      "});",
+                      "",
+                      "pm.test(\"response is an object\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"object\");",
+                      "});",
+                      "",
+                      "pm.test(\"response has error properties\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"response error data is valid\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(409);",
+                      "    pm.expect(jsonResponse.message).to.be.a(\"string\");",
+                      "    pm.expect(jsonResponse.timestamp).to.be.a(\"string\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \r\n    \"acronym\": \"smg\", \r\n    \"name\": \"Samsung dupe\" \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/brands",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "brands"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Brand 409 - nombre duplicado",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 409) {",
+                      "    console.log(\"Response received:\", pm.response.json());",
+                      "}",
+                      "",
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 409\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(409);",
+                      "});",
+                      "",
+                      "pm.test(\"response is an object\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"object\");",
+                      "});",
+                      "",
+                      "pm.test(\"response has required error properties\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"response error data is valid\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(409);",
+                      "    pm.expect(jsonResponse.message).to.be.a(\"string\");",
+                      "    pm.expect(jsonResponse.timestamp).to.be.a(\"string\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \r\n    \"acronym\": \"sam\", \r\n    \"name\": \"Samsung\" \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/brands",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "brands"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "GET createBrand",
+          "item": [
+            {
+              "name": "Brand  200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 200\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(200);",
+                      "});",
+                      "",
+                      "pm.test(\"response is an array of brands\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"array\");",
+                      "    pm.expect(jsonResponse.length).to.be.at.least(1);",
+                      "    pm.expect(jsonResponse[0]).to.have.property(\"acronym\");",
+                      "    pm.expect(jsonResponse[0]).to.have.property(\"name\");",
+                      "    pm.expect(jsonResponse[0]).to.have.property(\"active\");",
+                      "});",
+                      "",
+                      "pm.test(\"brand data is valid\", () => {",
+                      "    jsonResponse.forEach(brand => {",
+                      "        pm.expect(brand.acronym).to.be.a(\"string\");",
+                      "        pm.expect(brand.name).to.be.a(\"string\");",
+                      "        pm.expect(brand.active).to.be.a(\"boolean\");",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \r\n    \"acronym\": \"nok\", \r\n    \"name\": \"\" \r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/brands",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "brands"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Brand - Crear phone 201",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const phoneId = pm.response.json().id;",
+                  "    pm.collectionVariables.set(\"phoneId\", phoneId);",
+                  "    console.log(\"phoneId guardado:\", phoneId);",
+                  "}",
+                  "",
+                  "const jsonResponse = pm.response.json();",
+                  "",
+                  "pm.test(\"status code is 201\", () => {",
+                  "    pm.expect(pm.response.code).to.eql(201);",
+                  "});",
+                  "",
+                  "pm.test(\"response is an object\", () => {",
+                  "    pm.expect(jsonResponse).to.be.an(\"object\");",
+                  "});",
+                  "",
+                  "pm.test(\"phone has required properties\", () => {",
+                  "    pm.expect(jsonResponse).to.have.property(\"id\");",
+                  "    pm.expect(jsonResponse).to.have.property(\"brand\");",
+                  "    pm.expect(jsonResponse).to.have.property(\"name\");",
+                  "    pm.expect(jsonResponse).to.have.property(\"basePrice\");",
+                  "});",
+                  "",
+                  "pm.test(\"phone data is valid\", () => {",
+                  "    pm.expect(jsonResponse.id).to.be.a(\"string\");",
+                  "    pm.expect(jsonResponse.basePrice).to.be.a(\"number\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "x-api-key",
+                  "type": "string"
+                },
+                {
+                  "key": "value",
+                  "value": "{{apiKey}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"brand\": \"{{brandAcronym}}\",\r\n  \"name\": \"Galaxy S25\",\r\n  \"description\": \"Smartphone de gama alta de prueba\",\r\n  \"basePrice\": 899,\r\n  \"rating\": 4.5,\r\n  \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-S25-negro.webp\",\r\n  \"specs\": {\r\n    \"screen\": \"6.2 pulgadas\", \"resolution\": \"2340 x 1080\", \"processor\": \"Snapdragon 8 Elite\",\r\n    \"mainCamera\": \"50 MP\", \"selfieCamera\": \"12 MP\", \"battery\": \"4000 mAh\",\r\n    \"os\": \"Android 15\", \"screenRefreshRate\": \"120 Hz\"\r\n  },\r\n  \"colorOptions\": [ { \"name\": \"Negro\", \"hexCode\": \"#000000\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-S25-negro.webp\" } ],\r\n  \"storageOptions\": [ { \"capacity\": \"128 GB\", \"price\": 899 }, { \"capacity\": \"256 GB\", \"price\": 959 } ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/phones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "phones"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0",
+                  "disabled": true
+                },
+                {
+                  "key": "size",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "abd",
+                  "description": "error 400",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PHONES",
+      "item": [
+        {
+          "name": "GET getPhoneList",
+          "item": [
+            {
+              "name": "Phone 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 200\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(200);",
+                      "});",
+                      "",
+                      "pm.test(\"response contains a content array\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"object\");",
+                      "    pm.expect(jsonResponse.content).to.be.an(\"array\");",
+                      "});",
+                      "",
+                      "pm.test(\"each phone has required properties\", () => {",
+                      "    pm.expect(jsonResponse.content).to.be.an(\"array\");",
+                      "    jsonResponse.content.forEach((phone) => {",
+                      "        pm.expect(phone).to.have.property(\"id\");",
+                      "        pm.expect(phone).to.have.property(\"brand\");",
+                      "        pm.expect(phone).to.have.property(\"name\");",
+                      "        pm.expect(phone).to.have.property(\"basePrice\");",
+                      "    });",
+                      "});",
+                      "",
+                      "pm.test(\"phone data is valid\", () => {",
+                      "    pm.expect(jsonResponse.content).to.be.an(\"array\");",
+                      "    jsonResponse.content.forEach((phone) => {",
+                      "        pm.expect(phone.id).to.be.a(\"string\");",
+                      "        pm.expect(phone.basePrice).to.be.a(\"number\");",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/phones?page=0&size=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 200 - search",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 200\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(200);",
+                      "});",
+                      "",
+                      "pm.test(\"response contains a content array\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"object\");",
+                      "    pm.expect(jsonResponse.content).to.be.an(\"array\");",
+                      "});",
+                      "",
+                      "pm.test(\"each phone has required properties\", () => {",
+                      "    pm.expect(jsonResponse.content).to.be.an(\"array\");",
+                      "    jsonResponse.content.forEach((phone) => {",
+                      "        pm.expect(phone).to.have.property(\"id\");",
+                      "        pm.expect(phone).to.have.property(\"brand\");",
+                      "        pm.expect(phone).to.have.property(\"name\");",
+                      "        pm.expect(phone).to.have.property(\"basePrice\");",
+                      "    });",
+                      "});",
+                      "",
+                      "pm.test(\"phone data is valid\", () => {",
+                      "    pm.expect(jsonResponse.content).to.be.an(\"array\");",
+                      "    jsonResponse.content.forEach((phone) => {",
+                      "        pm.expect(phone.id).to.be.a(\"string\");",
+                      "        pm.expect(phone.basePrice).to.be.a(\"number\");",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/phones?search=samsung",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    },
+                    {
+                      "key": "search",
+                      "value": "samsung"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 400 - page no válido",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 400\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(400);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(400);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/phones?page=a",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "a"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "GET getPhoneDetail",
+          "item": [
+            {
+              "name": "Phone 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 200\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(200);",
+                      "});",
+                      "",
+                      "pm.test(\"response is a phone object\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"object\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"id\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"name\");",
+                      "});",
+                      "",
+                      "pm.test(\"phone has required properties\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"id\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"brand\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"name\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"basePrice\");",
+                      "});",
+                      "",
+                      "pm.test(\"phone data is valid\", () => {",
+                      "    pm.expect(jsonResponse.id).to.be.a(\"string\");",
+                      "    pm.expect(jsonResponse.basePrice).to.be.a(\"number\");",
+                      "    pm.expect(jsonResponse.rating).to.be.a(\"number\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/phones/SMG-A35",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "SMG-A35"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 404 - id tlf no existe",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 404\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(404);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(404);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/phones/NO-EXISTE",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "NO-EXISTE"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "GET getSimilarPhones",
+          "item": [
+            {
+              "name": "Phone 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 200\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(200);",
+                      "});",
+                      "",
+                      "pm.test(\"response is an array\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"array\");",
+                      "});",
+                      "",
+                      "pm.test(\"each phone has required properties\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"array\");",
+                      "    jsonResponse.forEach((phone) => {",
+                      "        pm.expect(phone).to.have.property(\"id\");",
+                      "        pm.expect(phone).to.have.property(\"brand\");",
+                      "        pm.expect(phone).to.have.property(\"name\");",
+                      "        pm.expect(phone).to.have.property(\"basePrice\");",
+                      "    });",
+                      "});",
+                      "",
+                      "pm.test(\"phone data is valid\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"array\");",
+                      "    jsonResponse.forEach((phone) => {",
+                      "        pm.expect(phone.id).to.be.a(\"string\");",
+                      "        pm.expect(phone.basePrice).to.be.a(\"number\");",
+                      "    });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/phones/SMG-S24U/similar",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "SMG-S24U",
+                    "similar"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 404 - id tlf no existe",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 404\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(404);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(404);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/phones/NO-EXISTE/similar",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "NO-EXISTE",
+                    "similar"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "GET calculatePrice",
+          "item": [
+            {
+              "name": "Phone 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 200\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(200);",
+                      "});",
+                      "",
+                      "pm.test(\"response contains a price field\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"object\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"price\");",
+                      "});",
+                      "",
+                      "pm.test(\"price is a number\", () => {",
+                      "    pm.expect(jsonResponse.price).to.be.a(\"number\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/phones/SMG-A35/price?storage=256 GB",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "SMG-A35",
+                    "price"
+                  ],
+                  "query": [
+                    {
+                      "key": "storage",
+                      "value": "256 GB"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 404 - id tlf no existe",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 404\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(404);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(404);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/phones/NO-EXISTE/price?storage=256GB",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "NO-EXISTE",
+                    "price"
+                  ],
+                  "query": [
+                    {
+                      "key": "storage",
+                      "value": "256GB"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 404 - storage no existe",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 404\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(404);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(404);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/phones/SMG-A35/price?storage=9TB",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "SMG-A35",
+                    "price"
+                  ],
+                  "query": [
+                    {
+                      "key": "storage",
+                      "value": "9TB"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "POST createPhone",
+          "item": [
+            {
+              "name": "Phone 201",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code === 201) {",
+                      "    const phoneId = pm.response.json().id;",
+                      "    pm.collectionVariables.set(\"phoneId\", phoneId);",
+                      "    console.log(\"phoneId guardado:\", phoneId);",
+                      "}",
+                      "",
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 201\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(201);",
+                      "});",
+                      "",
+                      "pm.test(\"response is an object\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"object\");",
+                      "});",
+                      "",
+                      "pm.test(\"phone has required properties\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"id\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"brand\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"name\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"basePrice\");",
+                      "});",
+                      "",
+                      "pm.test(\"phone data is valid\", () => {",
+                      "    pm.expect(jsonResponse.id).to.be.a(\"string\");",
+                      "    pm.expect(jsonResponse.basePrice).to.be.a(\"number\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"brand\": \"{{brandCambioViejaNueva}}\",\r\n  \"name\": \"Galaxy S25\",\r\n  \"description\": \"Smartphone de gama alta de prueba\",\r\n  \"basePrice\": 899,\r\n  \"rating\": 4.5,\r\n  \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-S25-negro.webp\",\r\n  \"specs\": {\r\n    \"screen\": \"6.2 pulgadas\", \"resolution\": \"2340 x 1080\", \"processor\": \"Snapdragon 8 Elite\",\r\n    \"mainCamera\": \"50 MP\", \"selfieCamera\": \"12 MP\", \"battery\": \"4000 mAh\",\r\n    \"os\": \"Android 15\", \"screenRefreshRate\": \"120 Hz\"\r\n  },\r\n  \"colorOptions\": [ { \"name\": \"Negro\", \"hexCode\": \"#000000\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-S25-negro.webp\" } ],\r\n  \"storageOptions\": [ { \"capacity\": \"128 GB\", \"price\": 899 }, { \"capacity\": \"256 GB\", \"price\": 959 } ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/phones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 400 - sin almacenamiento",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 400\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(400);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(400);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"brand\": \"{{brandCambioViejaNueva}}\",\r\n  \"name\": \"Galaxy S25\",\r\n  \"description\": \"Smartphone de gama alta de prueba\",\r\n  \"basePrice\": 899,\r\n  \"rating\": 4.5,\r\n  \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-S25-negro.webp\",\r\n  \"specs\": {\r\n    \"screen\": \"6.2 pulgadas\", \"resolution\": \"2340 x 1080\", \"processor\": \"Snapdragon 8 Elite\",\r\n    \"mainCamera\": \"50 MP\", \"selfieCamera\": \"12 MP\", \"battery\": \"4000 mAh\",\r\n    \"os\": \"Android 15\", \"screenRefreshRate\": \"120 Hz\"\r\n  },\r\n  \"colorOptions\": [ { \"name\": \"Negro\", \"hexCode\": \"#000000\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-S25-negro.webp\" } ],\r\n  \"storageOptions\": [  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/phones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 400 - sin colores",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 400\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(400);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(400);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"brand\": \"{{brandCambioViejaNueva}}\",\r\n  \"name\": \"Galaxy S25\",\r\n  \"description\": \"Smartphone de gama alta de prueba\",\r\n  \"basePrice\": 899,\r\n  \"rating\": 4.5,\r\n  \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-S25-negro.webp\",\r\n  \"specs\": {\r\n    \"screen\": \"6.2 pulgadas\", \"resolution\": \"2340 x 1080\", \"processor\": \"Snapdragon 8 Elite\",\r\n    \"mainCamera\": \"50 MP\", \"selfieCamera\": \"12 MP\", \"battery\": \"4000 mAh\",\r\n    \"os\": \"Android 15\", \"screenRefreshRate\": \"120 Hz\"\r\n  },\r\n  \"colorOptions\": [  ],\r\n  \"storageOptions\": [ { \"capacity\": \"128 GB\", \"price\": 899 }, { \"capacity\": \"256 GB\", \"price\": 959 } ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/phones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 400 - campo obligatorio vacío",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 400\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(400);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(400);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"brand\": \"{{brandCambioViejaNueva}}\",\r\n  \"description\": \"Smartphone de gama alta de prueba\",\r\n  \"basePrice\": 899,\r\n  \"rating\": 4.5,\r\n  \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-S25-negro.webp\",\r\n  \"specs\": {\r\n    \"screen\": \"6.2 pulgadas\", \"resolution\": \"2340 x 1080\", \"processor\": \"Snapdragon 8 Elite\",\r\n    \"mainCamera\": \"50 MP\", \"selfieCamera\": \"12 MP\", \"battery\": \"4000 mAh\",\r\n    \"os\": \"Android 15\", \"screenRefreshRate\": \"120 Hz\"\r\n  },\r\n  \"colorOptions\": [ { \"name\": \"Negro\", \"hexCode\": \"#000000\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-S25-negro.webp\" } ],\r\n  \"storageOptions\": [ { \"capacity\": \"128 GB\", \"price\": 899 }, { \"capacity\": \"256 GB\", \"price\": 959 } ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/phones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 409 - id duplicado",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 409\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(409);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(409);",
+                      "    pm.expect(jsonResponse.message).to.include(\"Ya existe un teléfono con id\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"brand\": \"{{brandCambioViejaNueva}}\",\r\n  \"name\": \"S24U\",\r\n  \"description\": \"Smartphone de gama alta de prueba\",\r\n  \"basePrice\": 899,\r\n  \"rating\": 4.5,\r\n  \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-S25-negro.webp\",\r\n  \"specs\": {\r\n    \"screen\": \"6.2 pulgadas\", \"resolution\": \"2340 x 1080\", \"processor\": \"Snapdragon 8 Elite\",\r\n    \"mainCamera\": \"50 MP\", \"selfieCamera\": \"12 MP\", \"battery\": \"4000 mAh\",\r\n    \"os\": \"Android 15\", \"screenRefreshRate\": \"120 Hz\"\r\n  },\r\n  \"colorOptions\": [ { \"name\": \"Negro\", \"hexCode\": \"#000000\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-S25-negro.webp\" } ],\r\n  \"storageOptions\": [ { \"capacity\": \"128 GB\", \"price\": 899 }, { \"capacity\": \"256 GB\", \"price\": 959 } ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/phones",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "PUT updatePhone",
+          "item": [
+            {
+              "name": "Phone 200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 200\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(200);",
+                      "});",
+                      "",
+                      "pm.test(\"response contains phone details\", () => {",
+                      "    pm.expect(jsonResponse).to.be.an(\"object\");",
+                      "    // Updated the expected ID to match the actual response or removed the hardcoded check if dynamic",
+                      "    pm.expect(jsonResponse).to.have.property(\"id\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"name\", \"Galaxy A25 5G Editado\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"brand\": \"Samsung\",\r\n  \"name\": \"Galaxy A25 5G Editado\",\r\n  \"description\": \"Descripción editada\",\r\n  \"basePrice\": 249,\r\n  \"rating\": 4.5,\r\n  \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-negro.webp\",\r\n  \"specs\": {\r\n    \"screen\": \"6.5\\\" FHD+\",\r\n    \"resolution\": \"1080 x 2340 pixels\",\r\n    \"processor\": \"Samsung Exynos 1280 Octa-Core\",\r\n    \"mainCamera\": \"50 MP\",\r\n    \"selfieCamera\": \"13 MP\",\r\n    \"battery\": \"6000 mAh\",\r\n    \"os\": \"Android 14\",\r\n    \"screenRefreshRate\": \"120 Hz\"\r\n  },\r\n  \"colorOptions\": [\r\n    { \"name\": \"Negro\", \"hexCode\": \"#000000\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-negro.webp\" },\r\n    { \"name\": \"Rojo\", \"hexCode\": \"#FF0000\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-rojo.webp\" },\r\n    { \"name\": \"Verde\", \"hexCode\": \"#00FF00\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-verde.webp\" }\r\n  ],\r\n  \"storageOptions\": [\r\n    { \"capacity\": \"128 GB\", \"price\": 219 },\r\n    { \"capacity\": \"512 GB\", \"price\": 299 }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/phones/{{phoneId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "{{phoneId}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 400 - sin colores",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 400\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(400);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(400);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"brand\": \"Samsung\",\r\n  \"name\": \"Galaxy A25 5G Editado\",\r\n  \"description\": \"Descripción editada\",\r\n  \"basePrice\": 249,\r\n  \"rating\": 4.5,\r\n  \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-negro.webp\",\r\n  \"specs\": {\r\n    \"screen\": \"6.5\\\" FHD+\",\r\n    \"resolution\": \"1080 x 2340 pixels\",\r\n    \"processor\": \"Samsung Exynos 1280 Octa-Core\",\r\n    \"mainCamera\": \"50 MP\",\r\n    \"selfieCamera\": \"13 MP\",\r\n    \"battery\": \"6000 mAh\",\r\n    \"os\": \"Android 14\",\r\n    \"screenRefreshRate\": \"120 Hz\"\r\n  },\r\n  \"colorOptions\": [\r\n  ],\r\n  \"storageOptions\": [\r\n    { \"capacity\": \"128 GB\", \"price\": 219 },\r\n    { \"capacity\": \"512 GB\", \"price\": 299 }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/phones/SMG-A25",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "SMG-A25"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 400 - sin almacenamiento",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 400\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(400);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(400);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"brand\": \"Samsung\",\r\n  \"name\": \"Galaxy A25 5G Editado\",\r\n  \"description\": \"Descripción editada\",\r\n  \"basePrice\": 249,\r\n  \"rating\": 4.5,\r\n  \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-negro.webp\",\r\n  \"specs\": {\r\n    \"screen\": \"6.5\\\" FHD+\",\r\n    \"resolution\": \"1080 x 2340 pixels\",\r\n    \"processor\": \"Samsung Exynos 1280 Octa-Core\",\r\n    \"mainCamera\": \"50 MP\",\r\n    \"selfieCamera\": \"13 MP\",\r\n    \"battery\": \"6000 mAh\",\r\n    \"os\": \"Android 14\",\r\n    \"screenRefreshRate\": \"120 Hz\"\r\n  },\r\n  \"colorOptions\": [\r\n    { \"name\": \"Negro\", \"hexCode\": \"#000000\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-negro.webp\" },\r\n    { \"name\": \"Rojo\", \"hexCode\": \"#FF0000\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-rojo.webp\" },\r\n    { \"name\": \"Verde\", \"hexCode\": \"#00FF00\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-verde.webp\" }\r\n  ],\r\n  \"storageOptions\": [\r\n \r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/phones/SMG-A25",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "SMG-A25"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 400 - campo obligatorio vacío",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 400\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(400);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(400);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"brand\": \"Samsung\",\r\n\r\n  \"description\": \"Descripción editada\",\r\n  \"basePrice\": 249,\r\n  \"rating\": 4.5,\r\n  \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-negro.webp\",\r\n  \"specs\": {\r\n    \"screen\": \"6.5\\\" FHD+\",\r\n    \"resolution\": \"1080 x 2340 pixels\",\r\n    \"processor\": \"Samsung Exynos 1280 Octa-Core\",\r\n    \"mainCamera\": \"50 MP\",\r\n    \"selfieCamera\": \"13 MP\",\r\n    \"battery\": \"6000 mAh\",\r\n    \"os\": \"Android 14\",\r\n    \"screenRefreshRate\": \"120 Hz\"\r\n  },\r\n  \"colorOptions\": [\r\n    { \"name\": \"Negro\", \"hexCode\": \"#000000\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-negro.webp\" },\r\n    { \"name\": \"Rojo\", \"hexCode\": \"#FF0000\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-rojo.webp\" },\r\n    { \"name\": \"Verde\", \"hexCode\": \"#00FF00\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-verde.webp\" }\r\n  ],\r\n  \"storageOptions\": [\r\n    { \"capacity\": \"128 GB\", \"price\": 219 },\r\n    { \"capacity\": \"512 GB\", \"price\": 299 }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/phones/SMG-A25",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "SMG-A25"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 404 - id tlf no existe",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 404\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(404);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(404);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"brand\": \"Samsung\",\r\n  \"name\": \"Galaxy A25 5G Editado\",\r\n  \"description\": \"Descripción editada\",\r\n  \"basePrice\": 249,\r\n  \"rating\": 4.5,\r\n  \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-negro.webp\",\r\n  \"specs\": {\r\n    \"screen\": \"6.5\\\" FHD+\",\r\n    \"resolution\": \"1080 x 2340 pixels\",\r\n    \"processor\": \"Samsung Exynos 1280 Octa-Core\",\r\n    \"mainCamera\": \"50 MP\",\r\n    \"selfieCamera\": \"13 MP\",\r\n    \"battery\": \"6000 mAh\",\r\n    \"os\": \"Android 14\",\r\n    \"screenRefreshRate\": \"120 Hz\"\r\n  },\r\n  \"colorOptions\": [\r\n    { \"name\": \"Negro\", \"hexCode\": \"#000000\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-negro.webp\" },\r\n    { \"name\": \"Rojo\", \"hexCode\": \"#FF0000\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-rojo.webp\" },\r\n    { \"name\": \"Verde\", \"hexCode\": \"#00FF00\", \"imageUrl\": \"https://tienda-moviles.example.com/images/SMG-A25-verde.webp\" }\r\n  ],\r\n  \"storageOptions\": [\r\n    { \"capacity\": \"128 GB\", \"price\": 219 },\r\n    { \"capacity\": \"512 GB\", \"price\": 299 }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/phones/NO-EXISTE",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "NO-EXISTE"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "disabled": true
+                    },
+                    {
+                      "key": "size",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "abd",
+                      "description": "error 400",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "DEL deletePhone",
+          "item": [
+            {
+              "name": "Phone 204",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"status code is 204\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(204);",
+                      "});",
+                      "",
+                      "pm.test(\"response time is less than 1000ms\", () => {",
+                      "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/phones/{{phoneId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "{{phoneId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Phone 404 - id tlf no existe",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const jsonResponse = pm.response.json();",
+                      "",
+                      "pm.test(\"status code is 404\", () => {",
+                      "    pm.expect(pm.response.code).to.eql(404);",
+                      "});",
+                      "",
+                      "pm.test(\"error response structure is ok\", () => {",
+                      "    pm.expect(jsonResponse).to.have.property(\"code\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"message\");",
+                      "    pm.expect(jsonResponse).to.have.property(\"timestamp\");",
+                      "});",
+                      "",
+                      "pm.test(\"error values are ok\", () => {",
+                      "    pm.expect(jsonResponse.code).to.eql(404);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "apikey",
+                  "apikey": [
+                    {
+                      "key": "key",
+                      "value": "x-api-key",
+                      "type": "string"
+                    },
+                    {
+                      "key": "value",
+                      "value": "{{apiKey}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/phones/NO-EXISTE",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "phones",
+                    "NO-EXISTE"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GENERAL",
+      "item": [
+        {
+          "name": "200 - OPTIONS - Simular CORS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Devuelve Access-Control-Allow-Origin\", function () {\r\n    pm.response.to.have.header(\"Access-Control-Allow-Origin\");\r\n});\r\n\r\npm.test(\"Permite el método GET\", function () {\r\n    pm.expect(pm.response.headers.get(\"Access-Control-Allow-Methods\")).to.include(\"GET\");\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "OPTIONS",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "http://localhost:9999",
+                "disabled": true
+              },
+              {
+                "key": "Origin",
+                "value": "http://localhost:5173"
+              },
+              {
+                "key": "Access-Control-Request-Method",
+                "value": "GET"
+              },
+              {
+                "key": "Access-Control-Request-Headers",
+                "value": "X-API-Key"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/v3/api-docs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "v3",
+                "api-docs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Permisos 401 - sin cabecera",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"Respuesta en JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"Cuerpo de error estandarizado\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.have.property(\"status\");",
+                  "    pm.expect(body).to.have.property(\"message\");",
+                  "    pm.expect(body).to.have.property(\"timestamp\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "",
+                  "type": "string"
+                },
+                {
+                  "key": "value",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phones?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "phones"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Permisos 403 - key incorrecta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 403\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "pm.test(\"Respuesta en JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"Cuerpo de error estandarizado\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.have.property(\"status\");",
+                  "    pm.expect(body).to.have.property(\"message\");",
+                  "    pm.expect(body).to.have.property(\"timestamp\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "x-api-key",
+                  "type": "string"
+                },
+                {
+                  "key": "value",
+                  "value": "\"\"",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phones?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "phones"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "404 - Ruta Falsa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 404\", function () {\r\n    pm.response.to.have.status(404);\r\n});\r\n\r\npm.test(\"Respuesta en JSON\", function () {\r\n    pm.response.to.be.json;\r\n});\r\n\r\npm.test(\"Cuerpo de error estandarizado\", function () {\r\n    const body = pm.response.json();\r\n    pm.expect(body).to.have.property(\"code\");\r\n    pm.expect(body).to.have.property(\"message\");\r\n    pm.expect(body).to.have.property(\"timestamp\");\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "x-api-key",
+                  "type": "string"
+                },
+                {
+                  "key": "value",
+                  "value": "{{apiKey}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phonesssss",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "phonesssss"
+              ],
+              "query": [
+                {
+                  "key": "storage",
+                  "value": "128 GB",
+                  "description": "959,00",
+                  "disabled": true
+                },
+                {
+                  "key": "storage",
+                  "value": "64 GB",
+                  "description": "909,00",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "phoneId",
+      "value": ""
+    },
+    {
+      "key": "brandAcronym",
+      "value": ""
+    },
+    {
+      "key": "brandName",
+      "value": ""
+    },
+    {
+      "key": "brandCambioViejaNueva",
+      "value": ""
+    }
+  ]
+}
