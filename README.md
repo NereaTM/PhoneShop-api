@@ -1,9 +1,24 @@
 # Tienda de Móviles
+[![CI](https://img.shields.io/github/actions/workflow/status/NereaTM/phone-shop-api/ci.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/NereaTM/phone-shop-api/actions/workflows/ci.yml)
+
 API REST del catálogo de una tienda de móviles y sus pedidos. Está desarrollada con arquitectura hexagonal.
 
 ## Stack
 
-Spring Boot 4.1 · Java 25 · Maven · Spring Data JPA · H2 · MapStruct · Lombok · openapi-generator · springdoc-openapi · JUnit 5 · AssertJ · Mockito · JaCoCo · Spotless
+![Java](https://img.shields.io/badge/Java_25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot_4-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+![H2](https://img.shields.io/badge/H2-09476B?style=for-the-badge)
+![OpenAPI](https://img.shields.io/badge/OpenAPI-6BA539?style=for-the-badge&logo=openapiinitiative&logoColor=white)
+![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
+![MapStruct](https://img.shields.io/badge/MapStruct-D0021B?style=for-the-badge)
+![Lombok](https://img.shields.io/badge/Lombok-BC4521?style=for-the-badge)
+![JUnit5](https://img.shields.io/badge/JUnit5-25A162?style=for-the-badge&logo=junit5&logoColor=white)
+![Mockito](https://img.shields.io/badge/Mockito-78A641?style=for-the-badge)
+![JaCoCo](https://img.shields.io/badge/JaCoCo-B22222?style=for-the-badge)
+![Spotless](https://img.shields.io/badge/Spotless-4B32C3?style=for-the-badge)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
 
 ## Requisitos
 

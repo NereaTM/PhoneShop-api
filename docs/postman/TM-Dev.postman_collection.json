@@ -4035,12 +4035,10 @@
               }
             ],
             "url": {
-              "raw": "http://localhost:8080/v3/api-docs",
-              "protocol": "http",
+              "raw": "{{baseUrl}}/v3/api-docs",
               "host": [
-                "localhost"
+                "{{baseUrl}}"
               ],
-              "port": "8080",
               "path": [
                 "v3",
                 "api-docs"
@@ -4268,7 +4266,7 @@
     },
     {
       "key": "brandCambioViejaNueva",
-      "value": ""
+      "value": "SMG"
     }
   ]
 }
