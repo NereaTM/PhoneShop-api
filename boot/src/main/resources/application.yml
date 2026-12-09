@@ -44,3 +44,9 @@ logging:
   level:
     root: INFO
     com.nertom.tiendamoviles: DEBUG
+
+orders:
+  # 24h
+  expiration-minutes: 1440
+  # salta cada min
+  check-interval-seconds: 60
