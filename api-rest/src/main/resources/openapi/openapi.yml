@@ -16,6 +16,7 @@ tags:
   - name: Phone
   - name: Order
   - name: Brand
+  - name: Settings
 
 components:
   securitySchemes:
@@ -52,3 +53,6 @@ paths:
 
   /brands:
     $ref: './paths/brands.yml'
+
+  /settings/order-expiration:
+    $ref: './paths/settings-order-expiration.yml'

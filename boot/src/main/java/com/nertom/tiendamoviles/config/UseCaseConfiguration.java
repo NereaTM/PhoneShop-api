@@ -2,6 +2,7 @@ package com.nertom.tiendamoviles.config;
 
 import com.nertom.tiendamoviles.application.usecase.*;
 import com.nertom.tiendamoviles.domain.repository.BrandRepositoryPort;
+import com.nertom.tiendamoviles.domain.repository.OrderExpirationSettingsRepositoryPort;
 import com.nertom.tiendamoviles.domain.repository.OrderRepositoryPort;
 import com.nertom.tiendamoviles.domain.repository.PhoneRepositoryPort;
 import com.nertom.tiendamoviles.domain.usecase.*;
@@ -83,6 +84,13 @@ public class UseCaseConfiguration {
     }
 
     @Bean
+    public CancelExpiredOrdersUseCase cancelExpiredOrdersUseCase(
+            final OrderRepositoryPort orderRepositoryPort,
+            final OrderExpirationSettingsRepositoryPort settingsRepositoryPort) {
+        return new CancelExpiredOrdersUseCaseImpl(orderRepositoryPort, settingsRepositoryPort);
+    }
+
+    @Bean
     public GetBrandListUseCase getBrandListUseCase(final BrandRepositoryPort brandRepositoryPort) {
         return new GetBrandListUseCaseImpl(brandRepositoryPort);
     }
@@ -90,5 +98,17 @@ public class UseCaseConfiguration {
     @Bean
     public CreateBrandUseCase createBrandUseCase(final BrandRepositoryPort brandRepositoryPort) {
         return new CreateBrandUseCaseImpl(brandRepositoryPort);
+    }
+
+    @Bean
+    public GetOrderExpirationSettingsUseCase getOrderExpirationSettingsUseCase(
+            final OrderExpirationSettingsRepositoryPort settingsRepositoryPort) {
+        return new GetOrderExpirationSettingsUseCaseImpl(settingsRepositoryPort);
+    }
+
+    @Bean
+    public UpdateOrderExpirationSettingsUseCase updateOrderExpirationSettingsUseCase(
+            final OrderExpirationSettingsRepositoryPort settingsRepositoryPort) {
+        return new UpdateOrderExpirationSettingsUseCaseImpl(settingsRepositoryPort);
     }
 }
