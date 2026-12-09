@@ -1,0 +1,165 @@
+post:
+  tags:
+    - Order
+  operationId: createOrder
+  summary: Crea un pedido
+  description: Valida los teléfonos, colores y almacenamientos, calcula precios e IVA y guarda el pedido pendiente de pago
+
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: array
+          minItems: 1
+          items:
+            $ref: '../schemas/OrderPhoneRequest.yml'
+
+  responses:
+    '201':
+      description: Pedido creado en estado pendiente de pago
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/OrderResponse.yml'
+
+    '400':
+      description: Lista vacía o datos de las líneas no válidos
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            cantidadCero:
+              summary: Línea con cantidad menor que 1
+              value:
+                code: 400
+                message: 'createOrder.orderPhoneRequestDTO[0].quantity: debe ser mayor que o igual a 1'
+                timestamp: '2026-11-23T00:00:00.000+01:00'
+
+    '401':
+      description: Falta la cabecera X-API-Key
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sinApiKey:
+              summary: Petición sin cabecera X-API-Key
+              value:
+                code: 401
+                message: Falta la cabecera X-API-Key
+                timestamp: '2026-11-23T00:00:00.000+01:00'
+
+    '403':
+      description: La X-API-Key no es válida
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            apiKeyIncorrecta:
+              summary: X-API-Key incorrecta
+              value:
+                code: 403
+                message: La X-API-Key no es válida
+                timestamp: '2026-11-23T00:00:00.000+01:00'
+
+    '404':
+      description: Teléfono, color o almacenamiento no encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            telefonoNoExiste:
+              summary: Teléfono que no existe
+              value:
+                code: 404
+                message: Teléfono no encontrado con id NO-EXISTE
+                timestamp: '2026-11-23T00:00:00.000+01:00'
+            colorNoExiste:
+              summary: Color que el teléfono no tiene
+              value:
+                code: 404
+                message: 'Teléfono con id SMG-S24U: color Rosa no encontrado'
+                timestamp: '2026-11-23T00:00:00.000+01:00'
+            almacenamientoNoExiste:
+              summary: Almacenamiento que el teléfono no tiene
+              value:
+                code: 404
+                message: 'Teléfono id SMG-S24U: almacenamiento 2 TB no encontrado'
+                timestamp: '2026-11-23T00:00:00.000+01:00'
+
+    '500':
+      description: Error interno del servidor
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            errorInterno:
+              summary: Error no controlado
+              value:
+                code: 500
+                message: Error interno del servidor
+                timestamp: '2026-11-23T00:00:00.000+01:00'
+
+get:
+  tags:
+    - Order
+  operationId: getOrderList
+  summary: Lista los pedidos
+  description: Devuelve todos los pedidos
+
+  responses:
+    '200':
+      description: Listado de pedidos
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../schemas/OrderListItem.yml'
+
+    '401':
+      description: Falta la cabecera X-API-Key
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sinApiKey:
+              summary: Petición sin cabecera X-API-Key
+              value:
+                code: 401
+                message: Falta la cabecera X-API-Key
+                timestamp: '2026-11-25T00:00:00.000+01:00'
+
+    '403':
+      description: La X-API-Key no es válida
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            apiKeyIncorrecta:
+              summary: X-API-Key incorrecta
+              value:
+                code: 403
+                message: La X-API-Key no es válida
+                timestamp: '2026-11-25T00:00:00.000+01:00'
+
+    '500':
+      description: Error interno del servidor
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            errorInterno:
+              summary: Error no controlado
+              value:
+                code: 500
+                message: Error interno del servidor
+                timestamp: '2026-11-25T00:00:00.000+01:00'

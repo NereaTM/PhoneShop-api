@@ -14,6 +14,7 @@ servers:
 
 tags:
   - name: Phone
+  - name: Order
   - name: Brand
 
 components:
@@ -36,6 +37,18 @@ paths:
 
   /phones/{id}/price:
     $ref: './paths/phones-price.yml'
+
+  /orders:
+    $ref: './paths/orders.yml'
+
+  /orders/{id}:
+    $ref: './paths/orders-by-id.yml'
+
+  /orders/{id}/payment:
+    $ref: './paths/orders-payment.yml'
+
+  /orders/{id}/cancel:
+    $ref: './paths/orders-cancelled.yml'
 
   /brands:
     $ref: './paths/brands.yml'
