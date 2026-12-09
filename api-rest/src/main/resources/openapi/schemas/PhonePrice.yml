@@ -1,0 +1,11 @@
+type: object
+description: Precio de un teléfono según el almacenamiento elegido
+
+required:
+  - price
+
+properties:
+  price:
+    type: number
+    description: Precio final con ese almacenamiento
+    example: 899.00

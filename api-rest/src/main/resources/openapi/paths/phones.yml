@@ -1,0 +1,191 @@
+get:
+  tags:
+    - Phone
+  operationId: getPhoneList
+  summary: Lista los teléfonos
+  description: Devuelve una página del listado de teléfonos, además se puede filtrar por nombre y/o marca
+
+  parameters:
+    - name: search
+      in: query
+      required: false
+      description: Nombre o marca para buscar
+      schema:
+        type: string
+        maxLength: 50
+      example: samsung
+    - name: page
+      in: query
+      required: false
+      description: Número de página
+      schema:
+        type: integer
+        default: 0
+        minimum: 0
+    - name: size
+      in: query
+      required: false
+      description: Teléfonos por página
+      schema:
+        type: integer
+        default: 20
+        minimum: 1
+        maximum: 100
+
+  responses:
+    '200':
+      description: Listado de teléfonos con el total de resultados
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/PhonePage.yml'
+    '400':
+      description: Parámetros de búsqueda o paginación no válidos
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sizeDemasiadoGrande:
+              summary: Tamaño de página mayor que 100
+              value:
+                code: 400
+                message: Size debe ser menor que o igual a 100
+                timestamp: '2026-10-28T12:29:56.1461414+01:00'
+    '401':
+      description: Falta la cabecera X-API-Key
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sinApiKey:
+              summary: Petición sin cabecera X-API-Key
+              value:
+                code: 401
+                message: Falta la cabecera X-API-Key
+                timestamp: '2026-10-28T11:31:24.511Z'
+    '403':
+      description: La X-API-Key no es válida
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            apiKeyIncorrecta:
+              summary: X-API-Key incorrecta
+              value:
+                code: 403
+                message: La X-API-Key no es válida
+                timestamp: '2026-10-28T11:30:58.234Z'
+    '500':
+      description: Error interno del servidor
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            errorInterno:
+              summary: Error no controlado
+              value:
+                code: 500
+                message: Error interno del servidor
+                timestamp: '2026-10-28T12:29:56.1461414+01:00'
+
+post:
+  tags:
+    - Phone
+  operationId: createPhone
+  summary: Crea un teléfono
+  description: Genera el id con el prefijo de la marca y el nombre, y guarda el teléfono con sus datos
+
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../schemas/PhoneCreateRequest.yml'
+
+  responses:
+    '201':
+      description: Teléfono creado
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/PhoneResponse.yml'
+
+    '400':
+      description: Datos del teléfono no válidos o marca no reconocida
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sinColores:
+              summary: Lista de colores vacía
+              value:
+                code: 400
+                message: ColorOptions debe tener al menos 1 elemento
+                timestamp: '2026-11-10T13:00:00.000+01:00'
+            marcaDesconocida:
+              summary: Marca que no está en el listado
+              value:
+                code: 400
+                message: 'Marca no encontrada en el listado: Nokia'
+                timestamp: '2026-11-10T13:00:00.000+01:00'
+
+    '401':
+      description: Falta la cabecera X-API-Key
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sinApiKey:
+              summary: Petición sin cabecera X-API-Key
+              value:
+                code: 401
+                message: Falta la cabecera X-API-Key
+                timestamp: '2026-10-28T11:31:24.511Z'
+
+    '403':
+      description: La X-API-Key no es válida
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            apiKeyIncorrecta:
+              summary: X-API-Key incorrecta
+              value:
+                code: 403
+                message: La X-API-Key no es válida
+                timestamp: '2026-10-28T11:30:58.234Z'
+
+    '409':
+      description: Ya existe un teléfono con ese id
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            idRepetido:
+              summary: Marca y nombre que forman un id existente
+              value:
+                code: 409
+                message: Ya existe un teléfono con id SMG-S24U
+                timestamp: '2026-11-10T13:00:00.000+01:00'
+
+    '500':
+      description: Error interno del servidor
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            errorInterno:
+              summary: Error no controlado
+              value:
+                code: 500
+                message: Error interno del servidor
+                timestamp: '2026-11-10T13:00:00.000+01:00'

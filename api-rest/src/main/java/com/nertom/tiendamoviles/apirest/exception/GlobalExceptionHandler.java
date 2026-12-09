@@ -55,6 +55,15 @@ public class GlobalExceptionHandler {
     }
 
     // ERROR 404 - NOT FOUND
+    // No se encuentra el teléfono, su almacenamiento o su color
+    @ExceptionHandler({
+        PhoneNotFoundException.class,
+        StorageOptionNotFoundException.class,
+        ColorOptionNotFoundException.class
+    })
+    public ResponseEntity<ErrorDTO> handleNotFound(final RuntimeException ex) {
+        return buildError(HttpStatus.NOT_FOUND, ex.getMessage());
+    }
 
     // La ruta no existe
     @ExceptionHandler(NoResourceFoundException.class)
@@ -63,8 +72,8 @@ public class GlobalExceptionHandler {
     }
 
     // ERROR 409
-    // Acrónimo o nombre de marca repetido
-    @ExceptionHandler(BrandAlreadyExistsException.class)
+    // Id duplicado o marca repetida
+    @ExceptionHandler({PhoneAlreadyExistsException.class, BrandAlreadyExistsException.class})
     public ResponseEntity<ErrorDTO> handleConflict(final RuntimeException ex) {
         return buildError(HttpStatus.CONFLICT, ex.getMessage());
     }

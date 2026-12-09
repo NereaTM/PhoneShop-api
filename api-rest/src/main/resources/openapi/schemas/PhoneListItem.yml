@@ -1,0 +1,30 @@
+type: object
+description: Teléfono con los datos del listado
+
+required:
+  - id
+  - brand
+  - name
+  - basePrice
+  - imageUrl
+
+properties:
+  id:
+    type: string
+    example: 'SMG-S24U'
+
+  brand:
+    type: string
+    example: Samsung
+
+  name:
+    type: string
+    example: Galaxy S24 Ultra
+
+  basePrice:
+    type: number
+    example: 239.00
+
+  imageUrl:
+    type: string
+    example: "https://tienda-moviles.example.com/images/SMG-S24U-titanium-violet.webp"

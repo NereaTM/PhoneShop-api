@@ -1,0 +1,56 @@
+type: object
+description: Teléfono creado o editado, sin teléfonos similares
+
+required:
+  - id
+  - brand
+  - name
+  - description
+  - basePrice
+  - rating
+  - specs
+  - colorOptions
+  - storageOptions
+
+properties:
+  id:
+    type: string
+    example: SMG-A25
+
+  brand:
+    type: string
+    example: Samsung
+
+  name:
+    type: string
+    example: Galaxy A25 5G
+
+  description:
+    type: string
+    example: El Samsung Galaxy A25 5G es un smartphone de gama media
+
+  basePrice:
+    type: number
+    example: 239
+
+  rating:
+    type: number
+    example: 4.3
+
+  imageUrl:
+    type: string
+    nullable: true
+    example: "https://tienda-moviles.example.com/images/SMG-A25-negro.webp"
+
+  specs:
+    $ref: './Specs.yml'
+
+  colorOptions:
+    type: array
+    items:
+      $ref: './ColorOption.yml'
+
+  storageOptions:
+    type: array
+    items:
+      $ref: './StorageOption.yml'
