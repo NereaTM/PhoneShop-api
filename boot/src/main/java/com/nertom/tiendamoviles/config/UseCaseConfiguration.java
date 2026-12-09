@@ -2,6 +2,7 @@ package com.nertom.tiendamoviles.config;
 
 import com.nertom.tiendamoviles.application.usecase.*;
 import com.nertom.tiendamoviles.domain.repository.BrandRepositoryPort;
+import com.nertom.tiendamoviles.domain.repository.PhoneRepositoryPort;
 import com.nertom.tiendamoviles.domain.usecase.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,6 +12,48 @@ import org.springframework.context.annotation.Configuration;
  */
 @Configuration(proxyBeanMethods = false)
 public class UseCaseConfiguration {
+
+    @Bean
+    public GetPhoneListUseCase getPhoneListUseCase(final PhoneRepositoryPort phoneRepositoryPort) {
+        return new GetPhoneListUseCaseImpl(phoneRepositoryPort);
+    }
+
+    @Bean
+    public SearchPhonesUseCase searchPhonesUseCase(final PhoneRepositoryPort phoneRepositoryPort) {
+        return new SearchPhonesUseCaseImpl(phoneRepositoryPort);
+    }
+
+    @Bean
+    public GetPhoneDetailUseCase getPhoneDetailUseCase(final PhoneRepositoryPort phoneRepositoryPort) {
+        return new GetPhoneDetailUseCaseImpl(phoneRepositoryPort);
+    }
+
+    @Bean
+    public GetSimilarPhonesUseCase getSimilarPhonesUseCase(final PhoneRepositoryPort phoneRepositoryPort) {
+        return new GetSimilarPhonesUseCaseImpl(phoneRepositoryPort);
+    }
+
+    @Bean
+    public CalculatePriceByStorageUseCase calculatePriceByStorageUseCase(
+            final PhoneRepositoryPort phoneRepositoryPort) {
+        return new CalculatePriceByStorageUseCaseImpl(phoneRepositoryPort);
+    }
+
+    @Bean
+    public CreatePhoneUseCase createPhoneUseCase(
+            final PhoneRepositoryPort phoneRepositoryPort, final BrandRepositoryPort brandRepositoryPort) {
+        return new CreatePhoneUseCaseImpl(phoneRepositoryPort, brandRepositoryPort);
+    }
+
+    @Bean
+    public UpdatePhoneUseCase updatePhoneUseCase(final PhoneRepositoryPort phoneRepositoryPort) {
+        return new UpdatePhoneUseCaseImpl(phoneRepositoryPort);
+    }
+
+    @Bean
+    public DeletePhoneUseCase deletePhoneUseCase(final PhoneRepositoryPort phoneRepositoryPort) {
+        return new DeletePhoneUseCaseImpl(phoneRepositoryPort);
+    }
 
     @Bean
     public GetBrandListUseCase getBrandListUseCase(final BrandRepositoryPort brandRepositoryPort) {

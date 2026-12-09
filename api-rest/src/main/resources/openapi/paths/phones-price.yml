@@ -1,0 +1,92 @@
+get:
+  tags:
+    - Phone
+  operationId: getPhonePrice
+  summary: Precio según almacenamiento
+  description: Devuelve el precio del teléfono según el almacenamiento elegido
+
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: Identificador del teléfono
+      schema:
+        type: string
+      example: SMG-A25
+    - name: storage
+      in: query
+      required: false
+      description: Capacidad de almacenamiento
+      schema:
+        type: string
+      example: 256 GB
+
+  responses:
+    '200':
+      description: Precio calculado
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/PhonePrice.yml'
+
+    '401':
+      description: Falta la cabecera X-API-Key
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sinApiKey:
+              summary: Petición sin cabecera X-API-Key
+              value:
+                code: 401
+                message: Falta la cabecera X-API-Key
+                timestamp: '2026-10-28T11:31:24.511Z'
+
+    '403':
+      description: La X-API-Key no es válida
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            apiKeyIncorrecta:
+              summary: X-API-Key incorrecta
+              value:
+                code: 403
+                message: La X-API-Key no es válida
+                timestamp: '2026-10-28T11:30:58.234Z'
+
+    '404':
+      description: Teléfono o almacenamiento no encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            telefonoNoEncontrado:
+              summary: Id que no existe
+              value:
+                code: 404
+                message: Teléfono no encontrado con id 999
+                timestamp: '2026-10-28T12:29:56.1461414+01:00'
+            almacenamientoNoEncontrado:
+              summary: Almacenamiento que no tiene ese teléfono
+              value:
+                code: 404
+                message: 'Teléfono id SMG-A25: almacenamiento 1 TB no encontrado'
+                timestamp: '2026-10-28T12:29:56.1461414+01:00'
+
+    '500':
+      description: Error interno del servidor
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            errorInterno:
+              summary: Error no controlado
+              value:
+                code: 500
+                message: Error interno del servidor
+                timestamp: '2026-10-28T12:29:56.1461414+01:00'

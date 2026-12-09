@@ -1,0 +1,45 @@
+type: object
+description: Especificaciones técnicas de un teléfono
+
+required:
+  - screen
+  - resolution
+  - processor
+  - mainCamera
+  - selfieCamera
+  - battery
+  - os
+  - screenRefreshRate
+
+properties:
+  screen:
+    type: string
+    example: 6.5" FHD+
+
+  resolution:
+    type: string
+    example: 1080 x 2340 pixels
+
+  processor:
+    type: string
+    example: Samsung Exynos 1280 Octa-Core
+
+  mainCamera:
+    type: string
+    example: 50 MP (F1.8) Principal
+
+  selfieCamera:
+    type: string
+    example: 13 MP
+
+  battery:
+    type: string
+    example: 5000 mAh
+
+  os:
+    type: string
+    example: Android 14
+
+  screenRefreshRate:
+    type: string
+    example: 120 Hz

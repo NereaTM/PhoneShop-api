@@ -1,0 +1,256 @@
+get:
+  tags:
+    - Phone
+  operationId: getPhoneDetail
+  summary: Consulta un teléfono por su id
+  description: Detalle de un teléfono
+
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: Identificador del teléfono
+      schema:
+        type: string
+      example: SMG-A25
+
+  responses:
+    '200':
+      description: Detalle del teléfono
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/PhoneDetail.yml'
+
+    '401':
+      description: Falta la cabecera X-API-Key
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sinApiKey:
+              summary: Petición sin cabecera X-API-Key
+              value:
+                code: 401
+                message: Falta la cabecera X-API-Key
+                timestamp: '2026-10-28T11:31:24.511Z'
+
+    '403':
+      description: La X-API-Key no es válida
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            apiKeyIncorrecta:
+              summary: X-API-Key incorrecta
+              value:
+                code: 403
+                message: La X-API-Key no es válida
+                timestamp: '2026-10-28T11:30:58.234Z'
+
+    '404':
+      description: No existe un teléfono con ese id
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            telefonoNoEncontrado:
+              summary: Id que no existe
+              value:
+                code: 404
+                message: Teléfono no encontrado con id 999
+                timestamp: '2026-10-28T12:29:56.1461414+01:00'
+
+    '500':
+      description: Error interno del servidor
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            errorInterno:
+              summary: Error no controlado
+              value:
+                code: 500
+                message: Error interno del servidor
+                timestamp: '2026-10-28T12:29:56.1461414+01:00'
+
+put:
+  tags:
+    - Phone
+  operationId: updatePhone
+  summary: Edita un teléfono por su id
+  description: Edita los datos
+
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: Identificador del teléfono
+      schema:
+        type: string
+      example: SMG-A25
+
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../schemas/PhoneUpdateRequest.yml'
+
+  responses:
+    '200':
+      description: Teléfono actualizado
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/PhoneResponse.yml'
+
+    '400':
+      description: Datos del teléfono no válidos
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sinColores:
+              summary: Lista de colores vacía
+              value:
+                code: 400
+                message: ColorOptions debe tener al menos 1 elemento
+                timestamp: '2026-11-09T17:20:00.000+01:00'
+
+    '401':
+      description: Falta la cabecera X-API-Key
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sinApiKey:
+              summary: Petición sin cabecera X-API-Key
+              value:
+                code: 401
+                message: Falta la cabecera X-API-Key
+                timestamp: '2026-10-28T11:31:24.511Z'
+
+    '403':
+      description: La X-API-Key no es válida
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            apiKeyIncorrecta:
+              summary: X-API-Key incorrecta
+              value:
+                code: 403
+                message: La X-API-Key no es válida
+                timestamp: '2026-10-28T11:30:58.234Z'
+
+    '404':
+      description: No existe un teléfono con ese id
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            telefonoNoEncontrado:
+              summary: Id que no existe
+              value:
+                code: 404
+                message: Teléfono no encontrado con id 999
+                timestamp: '2026-11-09T17:20:00.000+01:00'
+
+    '500':
+      description: Error interno del servidor
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            errorInterno:
+              summary: Error no controlado
+              value:
+                code: 500
+                message: Error interno del servidor
+                timestamp: '2026-11-09T17:20:00.000+01:00'
+
+delete:
+  tags:
+    - Phone
+  operationId: deletePhone
+  summary: Elimina un teléfono por su id
+  description: Elimina un teléfono junto con sus specs, colores y almacenamientos
+
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: Identificador del teléfono
+      schema:
+        type: string
+      example: SMG-A25
+
+  responses:
+    '204':
+      description: Teléfono eliminado
+
+    '401':
+      description: Falta la cabecera X-API-Key
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sinApiKey:
+              summary: Petición sin cabecera X-API-Key
+              value:
+                code: 401
+                message: Falta la cabecera X-API-Key
+                timestamp: '2026-10-28T11:31:24.511Z'
+
+    '403':
+      description: La X-API-Key no es válida
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            apiKeyIncorrecta:
+              summary: X-API-Key incorrecta
+              value:
+                code: 403
+                message: La X-API-Key no es válida
+                timestamp: '2026-10-28T11:30:58.234Z'
+
+    '404':
+      description: No existe un teléfono con ese id
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            telefonoNoEncontrado:
+              summary: Id que no existe
+              value:
+                code: 404
+                message: Teléfono no encontrado con id 999
+                timestamp: '2026-11-06T12:58:31.6530285+01:00'
+
+    '500':
+      description: Error interno del servidor
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            errorInterno:
+              summary: Error no controlado
+              value:
+                code: 500
+                message: Error interno del servidor
+                timestamp: '2026-11-06T12:58:31.6530285+01:00'
