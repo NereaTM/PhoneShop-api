@@ -1,0 +1,22 @@
+type: object
+description: Marca del catálogo
+
+required:
+  - acronym
+  - name
+  - active
+
+properties:
+  acronym:
+    type: string
+    description: Acrónimo de 3 letras, forma el prefijo del id del teléfono
+    example: SMG
+
+  name:
+    type: string
+    example: Samsung
+
+  active:
+    type: boolean
+    description: Si es false, no se puede elegir al crear teléfonos
+    example: true

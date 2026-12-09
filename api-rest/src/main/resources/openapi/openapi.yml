@@ -1,0 +1,28 @@
+openapi: 3.0.3
+
+info:
+  title: Tienda de teléfonos
+  description: Api para la gestión de una tienda de teléfonos
+  version: 1.0.0
+
+security:
+  - ApiKeyAuth: [ ]
+
+servers:
+  - url: 'http://localhost:8080'
+    description: Entorno local
+
+tags:
+  - name: Brand
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: Clave de acceso a la API
+
+paths:
+  /brands:
+    $ref: './paths/brands.yml'

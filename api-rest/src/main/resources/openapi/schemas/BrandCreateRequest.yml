@@ -1,0 +1,19 @@
+type: object
+description: Datos para crear una marca (se crea siempre activa)
+
+required:
+  - acronym
+  - name
+
+properties:
+  acronym:
+    type: string
+    description: 3 letras y se guarda en mayúsculas
+    pattern: '^[A-Za-z]{3}$'
+    example: SMG
+
+  name:
+    type: string
+    maxLength: 50
+    pattern: '^.*\S.*$'
+    example: Samsung

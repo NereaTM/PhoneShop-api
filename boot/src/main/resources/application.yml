@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: tienda-moviles
+  profiles:
+    default: dev
+  config:
+    import:
+      - optional:file:.env[.properties]
+  jpa:
+    hibernate:
+      ddl-auto: none
+  sql:
+    init:
+      mode: embedded
+  web:
+    error:
+      include-message: always
+
+security:
+  api-key: ${API_KEY}
+
+server:
+  port: 8080
+
+cors:
+  allowed-origin: http://localhost:5173 #react+vite
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  file:
+    name: logs/tienda-moviles.log
+  structured:
+    format:
+      file: ecs
+  level:
+    root: INFO
+    com.nertom.tiendamoviles: DEBUG
