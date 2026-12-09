@@ -2,6 +2,7 @@ package com.nertom.tiendamoviles.config;
 
 import com.nertom.tiendamoviles.application.usecase.*;
 import com.nertom.tiendamoviles.domain.repository.BrandRepositoryPort;
+import com.nertom.tiendamoviles.domain.repository.OrderRepositoryPort;
 import com.nertom.tiendamoviles.domain.repository.PhoneRepositoryPort;
 import com.nertom.tiendamoviles.domain.usecase.*;
 import org.springframework.context.annotation.Bean;
@@ -53,6 +54,32 @@ public class UseCaseConfiguration {
     @Bean
     public DeletePhoneUseCase deletePhoneUseCase(final PhoneRepositoryPort phoneRepositoryPort) {
         return new DeletePhoneUseCaseImpl(phoneRepositoryPort);
+    }
+
+    @Bean
+    public CreateOrderUseCase createOrderUseCase(
+            final PhoneRepositoryPort phoneRepositoryPort, final OrderRepositoryPort orderRepositoryPort) {
+        return new CreateOrderUseCaseImpl(phoneRepositoryPort, orderRepositoryPort);
+    }
+
+    @Bean
+    public GetOrderDetailUseCase getOrderDetailUseCase(final OrderRepositoryPort orderRepositoryPort) {
+        return new GetOrderDetailUseCaseImpl(orderRepositoryPort);
+    }
+
+    @Bean
+    public GetOrderListUseCase getOrderListUseCase(final OrderRepositoryPort orderRepositoryPort) {
+        return new GetOrderListUseCaseImpl(orderRepositoryPort);
+    }
+
+    @Bean
+    public PayOrderUseCase payOrderUseCase(final OrderRepositoryPort orderRepositoryPort) {
+        return new PayOrderUseCaseImpl(orderRepositoryPort);
+    }
+
+    @Bean
+    public CancelOrderUseCase cancelOrderUseCase(final OrderRepositoryPort orderRepositoryPort) {
+        return new CancelOrderUseCaseImpl(orderRepositoryPort);
     }
 
     @Bean

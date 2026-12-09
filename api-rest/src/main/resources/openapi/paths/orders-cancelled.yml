@@ -1,0 +1,108 @@
+post:
+  tags:
+    - Order
+  operationId: cancelOrder
+  summary: Cancela un pedido
+  description: Cambia el pedido a cancelado si está pendiente de pago
+
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: Identificador del pedido
+      schema:
+        type: string
+        format: uuid
+      example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+
+  responses:
+    '200':
+      description: Pedido cancelado
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/OrderResponse.yml'
+
+    '400':
+      description: El id no tiene formato UUID
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            idNoValido:
+              summary: Id que no es un UUID
+              value:
+                code: 400
+                message: Valor no válido para el parámetro id
+                timestamp: '2026-11-26T00:00:00.000+01:00'
+
+    '401':
+      description: Falta la cabecera X-API-Key
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sinApiKey:
+              summary: Petición sin cabecera X-API-Key
+              value:
+                code: 401
+                message: Falta la cabecera X-API-Key
+                timestamp: '2026-11-26T00:00:00.000+01:00'
+
+    '403':
+      description: La X-API-Key no es válida
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            apiKeyIncorrecta:
+              summary: X-API-Key incorrecta
+              value:
+                code: 403
+                message: La X-API-Key no es válida
+                timestamp: '2026-11-26T00:00:00.000+01:00'
+
+    '404':
+      description: No existe un pedido con ese id
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            pedidoNoEncontrado:
+              summary: Id que no existe
+              value:
+                code: 404
+                message: Pedido con id f47ac10b-58cc-4372-a567-0e02b2c3d479 no encontrado
+                timestamp: '2026-11-26T00:00:00.000+01:00'
+
+    '409':
+      description: El pedido no está pendiente de pago
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            yaPagado:
+              summary: Pedido ya pagado
+              value:
+                code: 409
+                message: No se puede cancelar el pedido con id f47ac10b-58cc-4372-a567-0e02b2c3d479 porque su estado es paid, el pedido debe estar pendiente de pago
+                timestamp: '2026-11-26T00:00:00.000+01:00'
+
+    '500':
+      description: Error interno del servidor
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            errorInterno:
+              summary: Error no controlado
+              value:
+                code: 500
+                message: Error interno del servidor
+                timestamp: '2026-11-26T00:00:00.000+01:00'

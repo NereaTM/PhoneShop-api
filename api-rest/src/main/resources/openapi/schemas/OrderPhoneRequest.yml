@@ -1,0 +1,30 @@
+type: object
+description: Teléfono, color, almacenamiento y cantidad elegidos
+
+required:
+  - id
+  - colorOption
+  - storageOption
+  - quantity
+
+properties:
+  id:
+    type: string
+    description: Identificador del teléfono
+    example: SMG-A35
+
+  colorOption:
+    type: string
+    description: Nombre del color elegido
+    example: Black
+
+  storageOption:
+    type: string
+    description: Capacidad de almacenamiento elegida
+    example: 256 GB
+
+  quantity:
+    type: integer
+    minimum: 1
+    description: Unidades de este teléfono
+    example: 2

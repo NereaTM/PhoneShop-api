@@ -1,0 +1,54 @@
+type: object
+description: Línea del pedido ya validada, con sus datos completos y precios en céntimos
+
+required:
+  - id
+  - name
+  - colorOption
+  - storageOption
+  - imageUrl
+  - unitPrice
+  - quantity
+  - lineSubtotal
+
+properties:
+  id:
+    type: string
+    description: Identificador del teléfono
+    example: SMG-A35
+
+  name:
+    type: string
+    description: Nombre del teléfono
+    example: Galaxy A35 5G
+
+  colorOption:
+    type: string
+    description: Nombre del color elegido
+    example: Black
+
+  storageOption:
+    type: string
+    description: Capacidad de almacenamiento elegida
+    example: 256 GB
+
+  imageUrl:
+    type: string
+    description: URL de la imagen del color elegido
+    example: http://prueba.com/a35-black.webp
+
+  unitPrice:
+    type: integer
+    description: Precio unitario en céntimos
+    example: 10000
+
+  quantity:
+    type: integer
+    minimum: 1
+    description: Unidades de este teléfono
+    example: 2
+
+  lineSubtotal:
+    type: integer
+    description: Subtotal de la línea en céntimos
+    example: 20000
