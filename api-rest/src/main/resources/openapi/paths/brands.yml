@@ -1,0 +1,150 @@
+get:
+  tags:
+    - Brand
+  operationId: getBrandList
+  summary: Lista las marcas
+  description: Devuelve todas las marcas, activas e inactivas
+
+  responses:
+    '200':
+      description: Listado de marcas
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../schemas/Brand.yml'
+
+    '401':
+      description: Falta la cabecera X-API-Key
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sinApiKey:
+              summary: Petición sin cabecera X-API-Key
+              value:
+                code: 401
+                message: Falta la cabecera X-API-Key
+                timestamp: '2026-12-02T10:00:00.000+01:00'
+
+    '403':
+      description: La X-API-Key no es válida
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            apiKeyIncorrecta:
+              summary: X-API-Key incorrecta
+              value:
+                code: 403
+                message: La X-API-Key no es válida
+                timestamp: '2026-12-02T10:00:00.000+01:00'
+
+    '500':
+      description: Error interno del servidor
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            errorInterno:
+              summary: Error no controlado
+              value:
+                code: 500
+                message: Error interno del servidor
+                timestamp: '2026-12-02T10:00:00.000+01:00'
+
+post:
+  tags:
+    - Brand
+  operationId: createBrand
+  summary: Crea una marca
+  description: Guarda la marca activa
+
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../schemas/BrandCreateRequest.yml'
+
+  responses:
+    '201':
+      description: Marca creada
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Brand.yml'
+
+    '400':
+      description: Datos de la marca no válidos
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            acronimoNoValido:
+              summary: Acrónimo que no tiene 3 letras
+              value:
+                code: 400
+                message: Acronym no tiene un formato válido
+                timestamp: '2026-12-02T10:00:00.000+01:00'
+
+    '401':
+      description: Falta la cabecera X-API-Key
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            sinApiKey:
+              summary: Petición sin cabecera X-API-Key
+              value:
+                code: 401
+                message: Falta la cabecera X-API-Key
+                timestamp: '2026-12-02T10:00:00.000+01:00'
+
+    '403':
+      description: La X-API-Key no es válida
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            apiKeyIncorrecta:
+              summary: X-API-Key incorrecta
+              value:
+                code: 403
+                message: La X-API-Key no es válida
+                timestamp: '2026-12-02T10:00:00.000+01:00'
+
+    '409':
+      description: Ya existe una marca con ese acrónimo o nombre
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            marcaRepetida:
+              summary: Acrónimo o nombre que ya existe
+              value:
+                code: 409
+                message: 'La marca ya existe en el listado: SMG'
+                timestamp: '2026-12-02T10:00:00.000+01:00'
+
+    '500':
+      description: Error interno del servidor
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/Error.yml'
+          examples:
+            errorInterno:
+              summary: Error no controlado
+              value:
+                code: 500
+                message: Error interno del servidor
+                timestamp: '2026-12-02T10:00:00.000+01:00'
