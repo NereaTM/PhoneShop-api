@@ -1,0 +1,21 @@
+type: object
+description: Tiempo de caducidad de los pedidos pendientes y frecuencia del cron
+
+required:
+  - expirationMinutes
+  - checkIntervalSeconds
+
+properties:
+  expirationMinutes:
+    type: integer
+    format: int64
+    minimum: 1
+    description: Minutos que puede estar un pedido en pending_payment antes de cancelarse
+    example: 1440
+
+  checkIntervalSeconds:
+    type: integer
+    format: int64
+    minimum: 1
+    description: Cada cuántos segundos se revisan los pedidos caducados
+    example: 60
